@@ -6,7 +6,7 @@
   const PHONE_DISPLAY = "+375 (29) 101-09-11";
 
   // ВСТАВЬ СЮДА СВОЙ АДРЕС CLOUDFLARE WORKER
-  const WORKER_URL = "https://ТВОЙ-WORKER.workers.dev";
+  const WORKER_URL = "https://lmservice-bot.eviaverum20.workers.dev";
 
   const TELEGRAM_URL = `https://t.me/${PHONE.replace(/\D/g, "")}`;
   const VIBER_URL = `viber://chat?number=%2B${PHONE.replace(/\D/g, "")}`;

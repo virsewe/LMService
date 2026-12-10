@@ -1,4 +1,3 @@
-
 (function () {
   // ============ НАСТРОЙКИ ============
 
@@ -141,19 +140,55 @@
 
     window.cwOpenWrite = openModal;
 
-    function showToast(msg) {
+    let toastTimer = null;
+
+    function showToast(msg, subMsg = "") {
+      const prev = document.querySelector(".cw-toast");
+      if (prev) prev.remove();
+      if (toastTimer) clearTimeout(toastTimer);
+
       const t = document.createElement("div");
       t.className = "cw-toast";
-      t.textContent = msg;
+      t.setAttribute("role", "status");
+      t.setAttribute("aria-live", "polite");
 
+      const body = document.createElement("div");
+      body.className = "cw-toast-body";
+
+      const title = document.createElement("div");
+      title.className = "cw-toast-title";
+      title.textContent = msg;
+      body.appendChild(title);
+
+      if (subMsg) {
+        const desc = document.createElement("div");
+        desc.className = "cw-toast-text";
+        desc.textContent = subMsg;
+        body.appendChild(desc);
+      }
+
+      const closeBtn = document.createElement("button");
+      closeBtn.type = "button";
+      closeBtn.className = "cw-toast-close";
+      closeBtn.setAttribute("aria-label", "Закрыть уведомление");
+      closeBtn.innerHTML = "&times;";
+
+      const dismiss = () => {
+        t.classList.remove("show");
+        setTimeout(() => t.remove(), 300);
+      };
+
+      closeBtn.addEventListener("click", dismiss);
+
+      t.appendChild(body);
+      t.appendChild(closeBtn);
       document.body.appendChild(t);
 
-      requestAnimationFrame(() => t.classList.add("show"));
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => t.classList.add("show"));
+      });
 
-      setTimeout(() => {
-        t.classList.remove("show");
-        setTimeout(() => t.remove(), 350);
-      }, 4000);
+      toastTimer = setTimeout(dismiss, 5500);
     }
 
     form.addEventListener("submit", async (e) => {
@@ -207,7 +242,10 @@
         if (response.ok && result.success) {
           form.reset();
           closeModal();
-          showToast("Ожидайте, скоро с вами свяжутся");
+          showToast(
+            "Ожидайте, скоро с вами свяжутся",
+            "Заявка отправлена — мы перезвоним вам (Пн–Вс 08:30–20:30)."
+          );
         } else {
           console.error("Worker error:", result);
 

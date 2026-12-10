@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ЛМСервис - Профессиональный ремонт грузовых автомобилей</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Базовые настройки */
+        :root {
+            --bg-dark: #111111;
+            --bg-darker: #0a0a0a;
+            --bg-light: #f4f5f7;
+            --text-light: #ffffff;
+            --text-dark: #333333;
+            --card-bg-dark: #1c1c1c;
+            --border-color: #333333;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            line-height: 1.6;
+            overflow-x: hidden; 
+        }
+
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 20px;
+            width: 100%;
+        }
+
+        /* Верхняя панель */
+        .top-bar { background-color: #000; padding: 10px 0; font-size: 14px; }
+        .top-bar .container { display: flex; gap: 30px; align-items: center; }
+        .top-bar i { margin-right: 8px; color: #ccc; }
+
+        /* Шапка */
+        header { padding: 20px 0; background-color: var(--bg-dark); }
+        header .container { display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 24px; font-weight: 700; letter-spacing: 1px; }
+        nav ul { display: flex; gap: 30px; font-size: 15px; }
+        nav a:hover { color: #ccc; }
+
+        /* =========================================
+           ГЛАВНЫЙ ЭКРАН (HERO) - ТЕПЕРЬ ИДЕАЛЬНО
+           ========================================= */
+        .hero {
+            position: relative;
+            background-color: var(--bg-dark); /* Сплошной черный фон */
+            min-height: 600px;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        /* Слой с фурой (справа) */
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 65%; /* Фура занимает 65% ширины экрана справа */
+            height: 100%;
+            /* ВАЖНО: Ваша картинка должна лежать рядом с html и называться truck.jpg */
+            background-image: url('truck.jpg'); 
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            z-index: 0;
+        }
+
+        /* Градиент, который плавно делает левый край фуры черным */
+        .hero-bg::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: linear-gradient(90deg, #111111 0%, rgba(17,17,17,0.7) 40%, rgba(17,17,17,0) 100%);
+        }
+
+        .hero .container {
+            position: relative;
+            z-index: 1; /* Текст поверх фуры */
+        }
+
+        .hero-content {
+            max-width: 550px; /* Текст строго слева */
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .hero p {
+            font-size: 18px;
+            color: #ddd;
+            margin-bottom: 40px;
+        }
+
+        .hero-buttons { display: flex; gap: 20px; flex-wrap: wrap; }
+
+        .btn {
+            padding: 15px 30px;
+            border-radius: 4px;
+            font-weight: 600;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+            border: 1px solid transparent;
+            display: inline-block;
+            text-align: center;
+        }
+
+        .btn-white { background-color: #fff; color: #000; }
+        .btn-white:hover { background-color: #eee; }
+        .btn-outline { background-color: transparent; color: #fff; border-color: #fff; }
+        .btn-outline:hover { background-color: rgba(255,255,255,0.1); }
+
+        .all-services-button { margin-top: 35px; text-align: center; }
+        .all-services-button .btn-dark { background: #111; color: #fff; border-color: #111; }
+        .all-services-button .btn-dark:hover { background: #333; border-color: #333; }
+
+        /* О нас */
+        .about { padding: 80px 0; background-color: var(--bg-dark); }
+        .about-grid { display: grid; grid-template-columns: 1fr 2fr; gap: 40px; }
+        .about h2 { font-size: 32px; margin-bottom: 20px; }
+        .about p { color: #aaa; font-size: 15px; line-height: 1.8; }
+
+        .features-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+        .feature-card {
+            background-color: var(--card-bg-dark);
+            border: 1px solid var(--border-color);
+            padding: 30px 20px;
+            border-radius: 8px;
+        }
+        .feature-icon {
+            width: 40px; height: 40px; border-radius: 50%; border: 1px solid #555;
+            display: flex; align-items: center; justify-content: center;
+            margin-bottom: 20px; font-size: 18px;
+        }
+        .feature-card h3 { font-size: 16px; margin-bottom: 15px; }
+        .feature-card p { font-size: 13px; color: #aaa; }
+
+        /* Контакты */
+        .contacts { background-color: var(--bg-light); color: var(--text-dark); padding: 80px 0; }
+        .contacts h2 { font-size: 32px; margin-bottom: 40px; }
+        .contacts-grid { display: grid; grid-template-columns: 1.5fr 1fr 1.5fr; gap: 40px; align-items: start; }
+
+        .contact-item { display: flex; gap: 15px; margin-bottom: 30px; }
+        .contact-icon {
+            width: 40px; height: 40px; border-radius: 50%; border: 1px solid #ddd;
+            display: flex; align-items: center; justify-content: center; color: #555; flex-shrink: 0;
+        }
+        .contact-item h4 { font-size: 16px; margin-bottom: 5px; }
+        .contact-item p { font-size: 14px; color: #666; }
+
+        .callback-card { background-color: var(--bg-dark); color: #fff; padding: 40px; border-radius: 8px; }
+        .callback-card h3 { font-size: 22px; margin-bottom: 15px; display: flex; align-items: center; gap: 10px; }
+        .callback-card p { font-size: 14px; color: #aaa; margin-bottom: 30px; }
+        .callback-phone {
+            display: block; background: #fff; color: #000; text-align: center;
+            padding: 15px; border-radius: 4px; font-size: 20px; font-weight: 700;
+        }
+
+        /* FAQ */
+        .faq { padding: 80px 0; background-color: var(--bg-darker); }
+        .faq h2 { font-size: 32px; margin-bottom: 40px; }
+        .faq-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; align-items: start; }
+
+        .faq-item { background-color: var(--card-bg-dark); border: 1px solid var(--border-color); border-radius: 8px; overflow: hidden; }
+        .faq-question {
+            padding: 25px; font-size: 16px; font-weight: 600; cursor: pointer;
+            display: flex; justify-content: space-between; align-items: center; user-select: none;
+        }
+        .faq-question i { font-size: 12px; transition: transform 0.3s; }
+        .faq-answer {
+            padding: 0 25px; max-height: 0; overflow: hidden;
+            transition: max-height 0.3s ease-out, padding 0.3s ease-out;
+            color: #aaa; font-size: 14px;
+        }
+        .faq-item.active .faq-answer { padding: 0 25px 25px 25px; max-height: 300px; }
+        .faq-item.active .faq-question i { transform: rotate(180deg); }
+
+        /* Как нас найти */
+        .location { background-color: var(--bg-light); color: var(--text-dark); padding: 80px 0; }
+        .location h2 { font-size: 32px; margin-bottom: 40px; }
+        .location-grid { display: grid; grid-template-columns: 1fr 2fr; gap: 40px; }
+
+        .location-info { background: #fff; padding: 30px; border-radius: 8px; }
+        .location-phone-box {
+            background-color: var(--bg-dark);
+            color: #fff;
+            padding: 18px 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+        .location-phone-label {
+            font-size: 12px;
+            color: #aaa;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .location-phone-link {
+            display: block;
+            background: #fff;
+            color: #000;
+            text-align: center;
+            padding: 12px 14px;
+            border-radius: 6px;
+            font-size: 17px;
+            font-weight: 700;
+            transition: background 0.2s ease;
+        }
+        .location-phone-link:hover {
+            background: #eaeaea;
+        }
+
+        .location-info .contact-item { margin-bottom: 25px; }
+        .location-info .contact-icon { border-color: #eee; }
+
+        .map-container {
+            border-radius: 8px; overflow: hidden; height: 100%; min-height: 400px;
+            background-color: #ddd; position: relative;
+        }
+        .map-container iframe {
+            width: 100% !important; height: 100% !important; min-height: 400px;
+            border: none; display: block; position: absolute; top: 0; left: 0;
+        }
+
+        /* Услуги */
+        .services { padding: 80px 0; background-color: var(--bg-light); color: var(--text-dark); text-align: center; }
+        .services h2 { font-size: 32px; margin-bottom: 10px; }
+        .services > .container > p { color: #666; margin-bottom: 50px; }
+        .services-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 20px; text-align: left; }
+
+        .service-card {
+            background: #fff; border-radius: 8px; overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05); display: flex; flex-direction: column;
+        }
+        .service-img { width: 100%; height: 150px; background-color: #222; object-fit: cover; }
+        .service-content { padding: 20px; flex-grow: 1; }
+        .service-content h3 { font-size: 16px; margin-bottom: 10px; }
+        .service-content p { font-size: 13px; color: #666; }
+
+        /* Подвал */
+        footer { background-color: var(--bg-darker); padding: 60px 0 30px; border-top: 1px solid var(--border-color); }
+        .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 40px; margin-bottom: 40px; }
+        .footer-col h3 { font-size: 18px; margin-bottom: 20px; }
+        .footer-col p, .footer-col a { font-size: 14px; color: #aaa; margin-bottom: 10px; display: block; }
+        .footer-col a:hover { color: #fff; }
+        .footer-logo { font-size: 24px; font-weight: 700; color: #fff; margin-bottom: 15px; display: block; }
+        .social-icons { display: flex; gap: 10px; margin-top: 20px; }
+        .social-icons a {
+            width: 35px; height: 35px; border-radius: 50%; background-color: #222;
+            display: flex; align-items: center; justify-content: center; color: #fff;
+        }
+        .social-icons a.telegram { background-color: #0088cc; }
+        .social-icons a.viber { background-color: #7360f2; }
+        .footer-contact-item { display: flex; gap: 10px; margin-bottom: 15px; color: #aaa; font-size: 14px; }
+        .footer-contact-item i { margin-top: 5px; flex-shrink: 0; }
+        .copyright { text-align: center; padding-top: 30px; border-top: 1px solid var(--border-color); color: #666; font-size: 13px; }
+
+        /* =========================================
+           АДАПТИВНОСТЬ
+           ========================================= */
+        @media (max-width: 1024px) {
+            .hero h1 { font-size: 40px; }
+            .about-grid, .contacts-grid, .location-grid { grid-template-columns: 1fr; }
+            .features-grid { grid-template-columns: repeat(2, 1fr); }
+            .faq-grid { grid-template-columns: repeat(2, 1fr); }
+            .services-grid { grid-template-columns: repeat(3, 1fr); }
+            .footer-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (max-width: 768px) {
+            .top-bar .container { flex-direction: column; align-items: flex-start; gap: 10px; }
+            header .container { flex-direction: column; gap: 15px; }
+            nav ul { flex-wrap: wrap; justify-content: center; gap: 15px; }
+            
+            /* На телефоне фура уходит на задний план целиком */
+            .hero { padding: 80px 0; min-height: auto; }
+            .hero-bg { width: 100%; opacity: 0.3; }
+            .hero-bg::before { background: none; } /* Убираем градиент, юзаем opacity */
+            
+            .hero h1 { font-size: 32px; }
+            .hero p { font-size: 16px; }
+            .hero-buttons { flex-direction: column; width: 100%; }
+            .btn { width: 100%; }
+
+            .features-grid, .faq-grid, .services-grid, .footer-grid { grid-template-columns: 1fr; }
+            
+            .about, .contacts, .faq, .location, .services { padding: 50px 0; }
+            .contacts h2, .faq h2, .location h2, .services h2, .about h2 { font-size: 26px; }
+            
+            .map-container { min-height: 300px; }
+            .map-container iframe { min-height: 300px; }
+        }
+    
+
+        /* Дополнительная адаптация: планшеты, телефоны и широкие экраны */
+        html { scroll-behavior: smooth; }
+        img, iframe { max-width: 100%; }
+        .container { padding-left: clamp(16px, 3vw, 28px); padding-right: clamp(16px, 3vw, 28px); }
+        .service-card, .feature-card, .callback-card, .location-info { min-width: 0; }
+        .service-content, .feature-card, .footer-col { overflow-wrap: anywhere; }
+        .btn { min-height: 48px; }
+
+        @media (min-width: 1440px) {
+            .container { max-width: 1360px; }
+            .hero { min-height: 680px; }
+            .hero h1 { font-size: clamp(48px, 3.5vw, 60px); }
+        }
+        @media (max-width: 1200px) {
+            .contacts-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .callback-card { grid-column: 1 / -1; }
+            .footer-grid { gap: 28px; }
+            .services-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+        }
+        @media (max-width: 900px) {
+            .top-bar { padding: 10px 0; }
+            .top-bar .container { flex-wrap: wrap; justify-content: center; gap: 8px 24px; }
+            header { padding: 16px 0; }
+            header .container { flex-direction: row; flex-wrap: wrap; gap: 16px; }
+            nav { margin-left: auto; }
+            nav ul { gap: 12px 20px; flex-wrap: wrap; }
+            .hero { min-height: 520px; }
+            .hero-bg { width: 75%; }
+            .hero h1 { font-size: clamp(34px, 5vw, 44px); }
+            .about-grid { grid-template-columns: 1fr; gap: 28px; }
+            .features-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .contacts-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+            .location-grid { grid-template-columns: 1fr; gap: 24px; }
+            .map-container { min-height: 360px; }
+            .faq-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        }
+        @media (max-width: 600px) {
+            .container { padding-left: 18px; padding-right: 18px; }
+            .top-bar { font-size: 12px; }
+            .top-bar .container { align-items: flex-start; }
+            header .container { flex-direction: column; align-items: center; }
+            .logo { font-size: 23px; }
+            nav { width: 100%; margin: 0; }
+            nav ul { justify-content: center; gap: 10px 18px; font-size: 14px; }
+            .hero { min-height: 0; padding: 76px 0 68px; }
+            .hero-bg { width: 100%; opacity: .24; background-position: 60% center; }
+            .hero-bg::before { background: linear-gradient(90deg, rgba(17,17,17,.88), rgba(17,17,17,.35)); }
+            .hero-content { max-width: 100%; }
+            .hero h1 { font-size: clamp(30px, 8vw, 38px); line-height: 1.15; }
+            .hero p { font-size: 15px; margin-bottom: 26px; }
+            .hero-buttons { gap: 12px; }
+            .btn { width: 100%; padding: 14px 18px; font-size: 15px; }
+            .about, .contacts, .faq, .location, .services { padding: 48px 0; }
+            .about h2, .contacts h2, .faq h2, .location h2, .services h2 { font-size: 27px; line-height: 1.2; }
+            .features-grid, .faq-grid, .services-grid, .footer-grid { grid-template-columns: 1fr; }
+            .feature-card { padding: 24px 20px; }
+            .contacts-grid { grid-template-columns: 1fr; gap: 8px; }
+            .callback-card { grid-column: auto; padding: 26px 20px; }
+            .callback-card h3 { font-size: 19px; }
+            .callback-phone { font-size: 18px; }
+            .faq-question { padding: 19px; gap: 12px; font-size: 14px; }
+            .faq-item.active .faq-answer { padding: 0 19px 19px; }
+            .location-info { padding: 22px 18px; }
+            .map-container, .map-container iframe { min-height: 280px; }
+            .service-img { height: 190px; }
+            .service-content { padding: 20px; }
+            .all-services-button { margin-top: 26px; }
+            footer { padding: 44px 0 24px; }
+            .footer-grid { gap: 26px; }
+            .copyright { font-size: 12px; line-height: 1.6; }
+        }
+        @media (max-width: 360px) {
+            nav ul { gap: 8px 12px; font-size: 13px; }
+            .hero h1 { font-size: 29px; }
+            .contact-item { gap: 10px; }
+            .contact-icon { width: 36px; height: 36px; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+        }
+
+    
+        /* Улучшенная адаптация index.html под телефоны, планшеты и широкие экраны */
+        @media (max-width: 1024px) and (min-width: 601px) {
+            .services-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .faq-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .features-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        }
+        @media (max-width: 768px) {
+            .services-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        }
+        @media (max-width: 560px) {
+            .services-grid { grid-template-columns: 1fr; }
+            .callback-phone { font-size: 16px; padding: 13px 10px; }
+        }
+
+    </style>
+    <link rel="stylesheet" href="contact-widget.css">
+</head>
+<body>
+
+    <!-- Верхняя панель -->
+    <div class="top-bar">
+        <div class="container">
+            <div><i class="fas fa-phone"></i> <a href="tel:+375291010911">+375 (29) 101-09-11</a></div>
+            <div><i class="fas fa-map-marker-alt"></i> г. Гомель, ул. Борисенко 3А, офис 3</div>
+        </div>
+    </div>
+
+    <!-- Шапка -->
+    <header>
+        <div class="container">
+            <div class="logo">ЛМСервис</div>
+            <nav>
+                <ul>
+                    <li><a href="#">Главная</a></li>
+                    <li><a href="#about">О нас</a></li>
+                    <li><a href="index2.html">Услуги</a></li>
+                    <li><a href="#contacts">Контакты</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Главный экран (Hero) -->
+    <section class="hero">
+        <!-- Слой с фурой -->
+        <div class="hero-bg"></div>
+        
+        <div class="container">
+            <div class="hero-content">
+                <h1>Профессиональный ремонт грузовых автомобилей</h1>
+                <p>Полный спектр услуг для коммерческого транспорта.<br>Качество, на которое можно положиться.</p>
+                <div class="hero-buttons">
+                    <a href="#services" class="btn btn-white">Посмотреть услуги</a>
+                    <a href="#contacts" class="btn btn-outline">Связаться с нами</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- О нас -->
+    <section class="about" id="about">
+        <div class="container about-grid">
+            <div>
+                <h2>О нас</h2>
+                <p>ЛМСервис — это команда профессионалов, которая специализируется на ремонте и обслуживании грузовых автомобилей. Мы используем современное оборудование и качественные запчасти, чтобы ваш транспорт всегда был в отличном состоянии и вовремя выходил в рейс.</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-clock"></i></div>
+                    <h3>Скорость</h3>
+                    <p>Быстрое выполнение работ и минимальные сроки простоя техники.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-warehouse"></i></div>
+                    <h3>Собственный склад</h3>
+                    <p>Всегда в наличии запчасти для популярных марок грузовиков.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-microscope"></i></div>
+                    <h3>Точность диагностики</h3>
+                    <p>Современное оборудование позволяет точно выявить неисправности.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-shield-alt"></i></div>
+                    <h3>Честность</h3>
+                    <p>Прозрачные цены и честный подход к каждому клиенту. Без скрытых платежей.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Контакты и график -->
+    <section class="contacts" id="contacts">
+        <div class="container">
+            <h2>Контакты и график работы</h2>
+            <div class="contacts-grid">
+                <div>
+                    <div class="contact-item">
+                        <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+                        <div>
+                            <h4>Адрес</h4>
+                            <p>г. Гомель, ул. Борисенко 3А, офис 3</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+                        <div>
+                            <h4>Email</h4>
+                            <p>lmservice911@yandex.by</p>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <div class="contact-item">
+                        <div class="contact-icon"><i class="fas fa-clock"></i></div>
+                        <div>
+                            <h4>График работы</h4>
+                            <p>Пн – Вс: 08:30 - 20:30 </p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon"><i class="fas fa-file-invoice"></i></div>
+                        <div>
+                            <h4>Работаем с юрлицами и ИП</h4>
+                            <p>Оплата по безналичному расчету (без НДС), предоставляем все закрывающие документы.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="callback-card">
+                    <h3><i class="fas fa-phone-alt"></i> Нужна консультация?</h3>
+                    <p>Звоните прямо сейчас — ответим на все вопросы и подберем оптимальное решение.</p>
+                    <a href="tel:+375291010911" class="callback-phone">+375 (29) 101-09-11</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq">
+        <div class="container">
+            <h2>Часто задаваемые вопросы</h2>
+            <div class="faq-grid">
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span><i class="far fa-question-circle"></i> Какие сроки ремонта?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Сроки зависят от сложности работ и наличия запчастей. Большинство ремонтов выполняем в кратчайшие сроки.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span><i class="far fa-question-circle"></i> Есть ли выездная бригада?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Да, мы предоставляем услугу выездного ремонта. Подробности уточняйте по телефону.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span><i class="far fa-question-circle"></i> Ремонтируете без записи?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p> Да, принимаем без записи при наличии свободных постов и при срочной поломке в рейсе.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Как нас найти -->
+    <section class="location">
+        <div class="container">
+            <h2>Как нас найти</h2>
+            <div class="location-grid">
+                <div class="location-info">
+                    <div class="contact-item">
+                        <div class="contact-icon"><i class="fas fa-city"></i></div>
+                        <div>
+                            <h4>Город</h4>
+                            <p>Гомель</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+                        <div>
+                            <h4>Адрес</h4>
+                            <p>ул. Борисенко 3А, офис 3</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon"><i class="fas fa-crosshairs"></i></div>
+                        <div>
+                            <h4>GPS координаты</h4>
+                            <p>52.413480, 30.915066</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="map-container">
+                    <!-- Ваш код виджета Яндекс.Карт -->
+                    <div style="position:relative;overflow:hidden; width: 100%; height: 100%;">
+                        <a href="https://yandex.by/maps/org/lmservis/142327802736/?utm_medium=mapframe&utm_source=maps" style="color:#eee;font-size:12px;position:absolute;top:0px;">ЛМСервис</a>
+                        <a href="https://yandex.by/maps/155/gomel/category/repair_of_trucks/235605791766/?utm_medium=mapframe&utm_source=maps" style="color:#eee;font-size:12px;position:absolute;top:14px;">Ремонт грузовых автомобилей в Гомеле</a>
+                        <iframe src="https://yandex.by/map-widget/v1/?ll=30.916888%2C52.413695&mode=poi&poi%5Bpoint%5D=30.915066%2C52.413480&poi%5Buri%5D=ymapsbm1%3A%2F%2Forg%3Foid%3D142327802736&z=17.55" width="100%" height="100%" frameborder="1" allowfullscreen="true" style="position:relative;"></iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Наши услуги -->
+    <section class="services" id="services">
+        <div class="container">
+            <h2>Наши услуги</h2>
+            <p>Предоставляем полный спектр услуг по ремонту и обслуживанию грузовых автомобилей</p>
+            <div class="services-grid">
+                <div class="service-card">
+                    <img src="https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Ремонт ДВС" class="service-img">
+                    <div class="service-content">
+                        <h3>Ремонт ДВС</h3>
+                        <p>Диагностика, ремонт и замена двигателей любой сложности.</p>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRM02lr-ZEmOPhJxNodUtcaDGHkIvY-YUFZfSclwBghqg&s=10" alt="Ремонт КПП" class="service-img">
+                    <div class="service-content">
+                        <h3>Ремонт КПП</h3>
+                        <p>Ремонт механических и автоматических коробок передач.</p>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ4wB5BsMgrIZl9HoRxILtnchLueIGRqzI9EKAY5aMSOw&s=10" alt="Ремонт ходовой" class="service-img">
+                    <div class="service-content">
+                        <h3>Ремонт ходовой</h3>
+                        <p>Диагностика и ремонт подвески, тормозной системы, рулевого управления.</p>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRuHPGh1Oe4l62GmmeYN5Q2xCeF3eVCuWtDMZtlbv7C2g&s=10" alt="Диагностика" class="service-img">
+                    <div class="service-content">
+                        <h3>Диагностика</h3>
+                        <p>Компьютерная диагностика всех систем грузовых автомобилей.</p>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcROZCx0lt1U5s_Shcj2-q68oMjuZruzDvvolGq8kalFyw&s=10" alt="ТО и обслуживание" class="service-img">
+                    <div class="service-content">
+                        <h3>ТО и обслуживание</h3>
+                        <p>Плановое техническое обслуживание и замена расходных материалов.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="all-services-button">
+                <a href="index2.html" class="btn btn-dark">Просмотреть все услуги</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Подвал -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <a href="#" class="footer-logo">ЛМСервис</a>
+                    <p>Профессиональный ремонт<br>и обслуживание грузовых<br>автомобилей.</p>
+                    <div class="social-icons">
+                        <a href="#" class="telegram"><i class="fab fa-telegram-plane"></i></a>
+                        <a href="#" class="viber"><i class="fab fa-viber"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h3>Навигация</h3>
+                    <a href="#">Главная</a>
+                    <a href="#about">О нас</a>
+                    <a href="index2.html">Услуги</a>
+                    <a href="#contacts">Контакты</a>
+                </div>
+                <div class="footer-col">
+                    <h3>Политика</h3>
+                    <a href="#">Политика конфиденциальности</a>
+                    <a href="#">Пользовательское соглашение</a>
+                </div>
+            </div>
+            <div class="copyright">
+                © 2025 ЛМСервис. Все права защищены.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Скрипт для работы аккордеона (FAQ) -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const faqQuestions = document.querySelectorAll('.faq-question');
+            faqQuestions.forEach(question => {
+                question.addEventListener('click', function() {
+                    const parentItem = this.parentElement;
+                    parentItem.classList.toggle('active');
+                });
+            });
+        });
+    </script>
+    <script src="contact-widget.js" defer></script>
+</body>
+</html>
